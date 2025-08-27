@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer'
 
+// console.log("reahig here: ", process.env.SENDER_EMAIL);
 export const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {

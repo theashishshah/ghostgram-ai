@@ -1,6 +1,6 @@
-import { sendVerificationEmail } from '@/helpers/sendVerificationEmail';
-import dbConnect from '@/lib/dbConnect';
-import UserModel from '@/model/User';
+import { sendVerificationEmail } from "@/helpers/sendVerificationEmail";
+import dbConnect from "@/lib/dbConnect";
+import UserModel from "@/model/User";
 
 export async function POST(request: Request) {
     await dbConnect();
@@ -9,14 +9,11 @@ export async function POST(request: Request) {
     try {
         const user = await UserModel.findOne({
             username,
-            email
+            email,
         });
 
         if (!user) {
-            return Response.json(
-                { success: false, message: 'User not found' },
-                { status: 404 }
-            );
+            return Response.json({ success: false, message: "User not found" }, { status: 404 });
         }
 
         const isCodeNotExpired = new Date(user.verifyCodeExpiry) > new Date();
@@ -52,7 +49,7 @@ export async function POST(request: Request) {
             return Response.json(
                 {
                     success: false,
-                    message: 'Error while sending the verification code',
+                    message: "Error while sending the verification code",
                 },
                 { status: 500 }
             );
@@ -61,16 +58,12 @@ export async function POST(request: Request) {
         return Response.json(
             {
                 success: true,
-                message: 'Verification code send successfully',
+                message: "Verification code send successfully",
             },
             { status: 201 }
         );
-
     } catch (error) {
-        console.error('Error Sending Code:', error);
-        return Response.json(
-            { success: false, message: 'Error Sending code' },
-            { status: 500 }
-        );
+        console.error("Error Sending Code:", error);
+        return Response.json({ success: false, message: "Error Sending code" }, { status: 500 });
     }
 }
